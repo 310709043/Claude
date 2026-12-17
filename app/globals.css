@@ -208,3 +208,73 @@ body {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-accent via-fuchsia-400 to-accent2;
   }
 }
+
+/* ============================================================
+   AGENT OFFICE
+   ============================================================ */
+@keyframes led-blink {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 1; }
+  50% { opacity: 0.15; }
+  70% { opacity: 0.9; }
+}
+.led {
+  animation: led-blink 1.6s steps(1, end) infinite;
+}
+@keyframes led-soft {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.6; }
+}
+.led-soft {
+  animation: led-soft 3s ease-in-out infinite;
+}
+@keyframes code-line {
+  0% { opacity: 0; }
+  30%, 85% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+.code-line {
+  animation: code-line 2.2s ease-in-out infinite;
+}
+@keyframes screen-glow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.18; }
+}
+.screen-glow {
+  animation: screen-glow 2.4s ease-in-out infinite;
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(2px); }
+  40% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.steam {
+  animation: steam 2.6s ease-out infinite;
+}
+@keyframes sel-ring {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+.sel-ring {
+  animation: sel-ring 1.4s ease-in-out infinite;
+}
+@keyframes bubble-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.bubble-in {
+  animation: bubble-in 0.18s ease-out both;
+}
+@keyframes dot-bounce {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.dot-1 { animation: dot-bounce 1.2s infinite; }
+.dot-2 { animation: dot-bounce 1.2s 0.2s infinite; }
+.dot-3 { animation: dot-bounce 1.2s 0.4s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .led, .led-soft, .code-line, .screen-glow, .steam, .sel-ring, .dot-1, .dot-2, .dot-3 {
+    animation: none !important;
+  }
+}

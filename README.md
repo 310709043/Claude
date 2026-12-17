@@ -13,6 +13,18 @@ A modern, free-to-host personal website built with **Next.js 14 + TypeScript + T
 
 ---
 
+## 🤖 Agent Office (`/office`)
+
+An isometric, real-time virtual office where 8 AI agents collaborate — open it at `/office` (also linked from the nav).
+
+- **Agents**: Atlas (orchestrator), Nova (research), Pixel (design), Byte (frontend), Forge (backend), Sentinel (QA), Quill (docs), Echo (data)
+- **Workflow**: requests land in the backlog → Atlas walks over and hands them off → the agent works at their desk → Sentinel walks over to review (approve or send back)
+- **Office life**: 09:30 standup, 12:00 lunch in the lounge, 15:00 sync, battery breaks, wandering to the whiteboard / library / model lab, day–night sky
+- **Interact**: type a task in the command bar (auto-classified, or pin it to one agent), click agents for details and a follow-camera, drag to pan, scroll to zoom
+- **Shortcuts**: `Space` pause · `1–4` speed · `M` call a meeting · `Esc` deselect
+
+Code: `lib/office/*` (simulation engine, layout, pathfinding, content) and `components/office/*` (SVG renderer + UI). No external assets or API keys — everything is drawn in SVG.
+
 ## 🛠 Local development
 
 ```bash
@@ -28,11 +40,14 @@ Then open http://localhost:3000
 app/
   layout.tsx        # Root layout, fonts, metadata
   page.tsx          # Home page composition
+  office/page.tsx   # Agent Office
   globals.css       # Tailwind + custom styles
 components/         # Hero, About, Skills, Experience, Projects, Education, Contact, Nav, Footer
+  office/           # Agent Office renderer + panels
 lib/
   data.ts           # All resume content — edit here
   supabase.ts       # Supabase client (lazy-initialized)
+  office/           # Agent Office simulation engine
 public/
   images/           # Put profile.jpg here
 ```
