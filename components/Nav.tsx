@@ -51,6 +51,16 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/office"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-ink transition-all hover:border-accent hover:bg-accent/20"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            </span>
+            Agent Office
+          </Link>
           <LangToggle lang={lang} onToggle={toggle} />
           <a
             href="#contact"
